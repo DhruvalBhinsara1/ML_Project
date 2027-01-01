@@ -1,4 +1,4 @@
-# ML_Project - Real Estate Analytics & House Price Prediction
+# House Predictor - Real Estate Analytics & House Price Prediction
 
 **[Try it online](https://house-predictor.ai-mcp-server.workers.dev)**: the same R models, running in your browser on Cloudflare's free plan. The code is in [`cloudflare/`](cloudflare/). To publish a new version, run `npm run deploy` there.
 
