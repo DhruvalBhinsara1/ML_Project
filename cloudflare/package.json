@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "cd .. && Rscript cloudflare/export.R && cp -R cloudflare/site/. cloudflare/dist/",
+    "check": "node check.mjs",
+    "deploy": "npm run build && npm run check && npx wrangler deploy"
+  }
+}

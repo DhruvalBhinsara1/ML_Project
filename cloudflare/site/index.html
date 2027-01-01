@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Predictor: how much would this home cost?</title>
+<meta name="description" content="Change a home's size, bedrooms, age and city, and watch the price change. A machine learning project trained on 200,000 sample homes.">
+<meta name="theme-color" content="#bfe6f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 15h20v14H6z' fill='%23f7b733'/%3E%3Cpath d='M2 16L16 3l14 13z' fill='%232b3a67'/%3E%3Cpath d='M13 20h6v9h-6z' fill='%232f7f6d'/%3E%3C/svg%3E">
+<link rel="preload" href="/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+  <a class="name" href="/">House Predictor</a>
+  <nav><a href="#how">How it works</a></nav>
+</header>
+
+<main>
+  <div class="play">
+    <section class="scene" aria-label="Your home and its price">
+      <svg id="picture" viewBox="0 0 660 372" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A drawing of the home"></svg>
+      <div class="price">
+        <p class="label">This home would cost about</p>
+        <output id="price" for="bhk size age city">&nbsp;</output>
+        <p id="digits" class="digits">&nbsp;</p>
+        <button id="say" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Read it to me
+        </button>
+      </div>
+    </section>
+
+    <form id="home" aria-label="Change the home">
+      <h1>How much would this home cost?</h1>
+      <p class="lead">Change the home and watch the price.</p>
+
+      <fieldset>
+        <legend>How many bedrooms?</legend>
+        <div class="beds">
+          <label><input type="radio" name="bhk" value="1"><span>1</span></label>
+          <label><input type="radio" name="bhk" value="2"><span>2</span></label>
+          <label><input type="radio" name="bhk" value="3" checked><span>3</span></label>
+          <label><input type="radio" name="bhk" value="4"><span>4</span></label>
+          <label><input type="radio" name="bhk" value="5"><span>5</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="size">How big is it?</label>
+        <input type="range" id="size" name="size" min="500" max="5000" step="50" value="1800" aria-describedby="size-note">
+        <p id="size-note" class="note"></p>
+      </div>
+
+      <div class="field">
+        <label for="age">How old is it?</label>
+        <input type="range" id="age" name="age" min="2" max="35" value="5" aria-describedby="age-note">
+        <p id="age-note" class="note"></p>
+      </div>
+
+      <div class="field">
+        <label for="city">Which city is it in?</label>
+        <select id="city" name="city"></select>
+      </div>
+    </form>
+
+    <p class="promise">This is a guess, and guesses can be wrong. We tried it on 50,000 homes it had never seen, and 9 out of 10 guesses were less than ₹17 lakh off.</p>
+  </div>
+
+  <section aria-labelledby="trees-title">
+    <h2 id="trees-title">Is that a lot of money for a home?</h2>
+    <p class="lead">We ask 100 little trees. Each one looks at the home and picks a group. The biggest group wins.</p>
+    <p id="verdict" class="verdict" aria-live="polite"></p>
+    <div id="groves" class="groves"></div>
+  </section>
+
+  <section aria-labelledby="alike-title">
+    <h2 id="alike-title">Homes like this one</h2>
+    <p class="lead">The six closest matches out of 200,000.</p>
+    <div class="where" role="group" aria-label="Where to look">
+      <label><input type="radio" name="where" value="city" form="home" checked><span>In <b id="here"></b></span></label>
+      <label><input type="radio" name="where" value="" form="home"><span>In any city</span></label>
+    </div>
+    <div id="alike" class="alike"></div>
+    <details class="more">
+      <summary>Change more things</summary>
+      <p>These change the homes you see here. They don't change the price.</p>
+      <div class="steps" id="steps"></div>
+    </details>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How does it know?</h2>
+    <ol class="story">
+      <li><b>It looked at lots of homes.</b> 200,000 of them, each with its price.</li>
+      <li><b>It found the pattern.</b> Bigger homes cost more. Older homes cost a little less.</li>
+      <li><b>It uses that pattern on your home.</b> This happens on your own device, and nothing you choose is sent to us.</li>
+    </ol>
+    <p class="careful">The homes come from a sample data set, and it has mistakes in it. Please don't use these prices to buy or sell a real home.</p>
+
+    <details class="grown">
+      <summary>For grown-ups: the machine learning</summary>
+      <div class="grown-in">
+        <p>A team project built in R. This page runs the same trained models in your browser, and hundreds of test homes give the same answers in both.</p>
+        <dl>
+          <dt>Price: linear regression</dt>
+          <dd>Uses size, bedrooms, age and city. Trained on 200,000 homes. On the 50,000 it never saw, it misses by ₹8 lakh on average.</dd>
+          <dt>100 trees: random forest</dt>
+          <dd>Sorts homes into Budget (up to ₹1.31 crore), Mid-Range and Premium (above ₹2.06 crore). Trained on 8,001 homes, and right for about 92% of homes each tree hadn't seen.</dd>
+          <dt>One tree on its own: decision tree</dt>
+          <dd>It only asks about size: under 2,043 sq.ft is Budget, and 3,414 or more is Premium. For this home it says <b id="one-tree">…</b>.</dd>
+          <dt>Homes like this one: nearest neighbours</dt>
+          <dd>Compares size, bedrooms, age, floors, schools and hospitals. The 11 closest homes say <b id="neighbours">…</b>. That vote is right 88.7% of the time on 50,000 test homes.</dd>
+        </dl>
+        <h3>A family tree of homes</h3>
+        <p>Hierarchical clustering takes 2,000 homes and keeps joining the two most alike, until they are all one family. The red boxes show the groups.</p>
+        <div class="picks">
+          <label>Groups <select id="groups"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+          <label>Way of joining <select id="linkage"><option value="ward">Ward</option><option value="complete">Complete</option><option value="average">Average</option><option value="single">Single</option></select></label>
+        </div>
+        <img id="family" alt="Dendrogram of 2,000 homes with the chosen groups boxed in red" width="1200" height="800" loading="lazy" src="/dendrograms/ward-3.png">
+        <h3>What's wrong with the data</h3>
+        <p>Nearly half the homes are listed on a floor higher than their building. Areas have names like "Locality 84". Good accuracy here says the models learned this data set, not the real market.</p>
+        <p><a href="https://github.com/DhruvalBhinsara1/ML_Project">See the code and the team on GitHub</a></p>
+      </div>
+    </details>
+  </section>
+</main>
+</body>
+</html>

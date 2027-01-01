@@ -1,5 +1,7 @@
 # ML_Project - Real Estate Analytics & House Price Prediction
 
+**[Try it online](https://house-predictor.ai-mcp-server.workers.dev)**: the same R models, running in your browser on Cloudflare's free plan. The code is in [`cloudflare/`](cloudflare/). To publish a new version, run `npm run deploy` there.
+
 A comprehensive machine learning system in **R** with an interactive **Flask** web application for real estate market analysis:
 - **Price Valuation (Linear Regression)**: Predict continuous property market valuations based on size, BHK, age, and location.
 - **Segment Classification (Decision Tree + Random Forest)**: Classify properties into market tiers (*Budget*, *Mid-Range*, *Premium*).
