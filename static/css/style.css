@@ -2013,3 +2013,24 @@ form {
         margin: 0 16px 24px 16px;
     }
 }
+
+/* Phones: let every box shrink to the screen instead of being cut off on the right. */
+@media (max-width: 600px) {
+    .form-group,
+    .field-pair {
+        min-width: 0;
+    }
+    .field-pair,
+    .models-comparison-grid,
+    .models-comparison-grid.three-cards,
+    .properties-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .segmented-control {
+        flex-wrap: wrap;
+    }
+    .segment-btn {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+}
